@@ -34,12 +34,9 @@ Use `?renderer=webgl2` or `?renderer=svg` to force a fallback. `main[data-render
 - Reduced motion freezes ambient animation, disables expanding waves and the startup fade, and stops rendering at rest. Hidden tabs pause rendering.
 - Check click/tap, hold/release, Enter/Space, reduced motion, renderer fallbacks, and mobile Safari browser controls after relevant changes.
 
-## Oracle entry (pending API deployment)
+## Oracle
 
-`/oracle/` is a plain static form and uninterrupted reading surface. It imports
-only `oracle/config.js` for public API routing. The private service and Docker
-handoff live in `pusto-sh/oracle`; no credentials, guides, chart facts, or attribution
-are copied here. Set API_BASE to the verified HTTPS service origin before release.
-Until then the deployed form reports that readings are not open; a localhost preview
-can proxy `/api` to the private service. The discreet homepage link is separate from
-the ensō button and does not change its event handling or renderer geometry.
+The homepage’s Oracle link opens the reading app at [oracle.pusto.sh](https://oracle.pusto.sh/).
+The `/oracle/` page redirects to the same address and includes a visible fallback
+link. It discards the incoming query string and fragment. The private Oracle
+service hosts the form, reading, history and API together.
