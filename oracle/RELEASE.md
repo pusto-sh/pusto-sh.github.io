@@ -1,11 +1,10 @@
-# Oracle entry release gate
+# Publishing the Oracle entry
 
-This dependent change follows PR #1. The form, reading and account/history UI
-now live in the private pusto-sh/oracle repository, served by its Node service.
-The ensō homepage remains on GitHub Pages; its renderer and controls are unchanged.
+GitHub Pages publishes the repository root on `main`. Assemble the homepage
+link and the `/oracle/` redirect on the release branch. Keep the PR into `main`
+in draft until anonymous readings and Google Save, history and deletion pass
+on [oracle.pusto.sh](https://oracle.pusto.sh/).
 
-Keep this PR in draft until https://oracle.pusto.sh/ passes the public anonymous
-reading and Google save/history/delete journeys tracked by Oracle #8, #9 and #15.
-Then publish this change: the homepage links directly to the app and the old
-/oracle/ URL redirects with a visible fallback link. The redirect passes no query
-string or fragment (no birth details, OAuth codes or questions).
+After publication, follow the link from the ensō homepage and open `/oracle/`
+directly. Both entries lead to the app root. The redirect discards the source
+query string and fragment and offers a visible link.
