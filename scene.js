@@ -1,9 +1,11 @@
 const button = document.querySelector(".circle");
+const oracleEntry = document.querySelector(".oracle-entry");
 const light = document.querySelector("#light");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const activePulses = new Set();
 const svgNamespace = "http://www.w3.org/2000/svg";
 let atmosphere;
+let oracleReveal;
 const canAnimate = typeof Element.prototype.animate === "function";
 
 function revealScene() {
@@ -59,6 +61,52 @@ function circle(radius, fill) {
   return element;
 }
 
+function waveTravel(age) {
+  const t = age * 1.05;
+  return 1 - (1 + t) * Math.exp(-t);
+}
+
+function waveRadius(age) {
+  return 132 + 1560 * waveTravel(age);
+}
+
+function revealOracle() {
+  document.documentElement.classList.remove("oracle-pending");
+  button.setAttribute("aria-expanded", "true");
+  button.setAttribute("aria-label", "Send a wave of light");
+  if (reducedMotion.matches || matchMedia("(forced-colors: active)").matches) return;
+
+  const ink = oracleEntry.querySelector(".oracle-ink");
+  const box = ink.getBoundingClientRect();
+  const brush = button.getBoundingClientRect();
+  const x = brush.left + brush.width / 2 - box.left;
+  const y = brush.top + brush.height * (113 / 230) - box.top;
+  const solidStop = 0.62;
+  const farCorner = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));
+  const fullRadius = farCorner / solidStop;
+  // Follow the painted wave until the ink is opaque. Cap travel time in tall skies.
+  const maxSteps = 30;
+  const stepMs = 100;
+  const scale = Math.max(button.offsetWidth / 240, fullRadius / waveRadius(maxSteps * stepMs / 1000));
+  const radii = [];
+  for (let i = 0; i <= maxSteps; i++) {
+    const radius = scale * waveRadius(i * stepMs / 1000);
+    radii.push(radius);
+    if (radius >= fullRadius) break;
+  }
+
+  // Only mask the inscription. The soft edge follows the landscape's wave front.
+  const wash = `radial-gradient(closest-side, black ${solidStop * 100}%, transparent 100%)`;
+  oracleReveal = ink.animate({
+    maskImage: [wash, wash],
+    maskPosition: radii.map(r => `${x - r}px ${y - r}px`),
+    maskSize: radii.map(r => `${2 * r}px ${2 * r}px`),
+    color: ["#aa7452", "currentColor"],
+    filter: ["blur(2px)", "blur(0px)"],
+  }, { duration: (radii.length - 1) * stepMs });
+  oracleEntry.addEventListener("focus", () => oracleReveal.cancel(), { once: true });
+}
+
 function releaseLight() {
   if (atmosphere?.pulse()) return;
   if (document.hidden || activePulses.size >= 3) return;
@@ -92,8 +140,7 @@ function releaseLight() {
     group.append(wave);
     const frames = Array.from({ length: 61 }, (_, i) => {
       const age = i / 60 * 7.5;
-      const t = age * 1.05;
-      const travel = 1 - (1 + t) * Math.exp(-t);
+      const travel = waveTravel(age);
       const scale = 0.30 + travel * 2.9;
       const fade = Math.max(0, Math.min(1, (age - 5) / 2.5));
       return {
@@ -116,12 +163,15 @@ function releaseLight() {
 }
 
 function settle() {
+  oracleReveal?.cancel();
   for (const pulse of activePulses) pulse.dispose();
 }
 
 if (canAnimate) {
   button.disabled = document.documentElement.classList.contains("render-pending");
+  button.setAttribute("aria-expanded", "false");
   button.addEventListener("click", releaseLight);
+  button.addEventListener("click", revealOracle, { once: true });
 }
 
 document.addEventListener("visibilitychange", () => {

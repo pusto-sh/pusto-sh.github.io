@@ -14,15 +14,18 @@
     <meta property="og:image:width" content="1536">
     <meta property="og:image:height" content="1024">
     <script>
+      if (typeof Element.prototype.animate === "function") {
+        document.documentElement.classList.add("oracle-pending");
+      }
       // Hide SVG before first paint while a GPU renderer initializes.
       if (new URLSearchParams(location.search).get("renderer") !== "svg"
         && !matchMedia("(forced-colors: active)").matches) {
         document.documentElement.classList.add("render-pending");
       }
     </script>
-    <link rel="stylesheet" href="scene.css?v=12">
-    <script src="scene.js?v=11" type="module" onerror="document.documentElement.classList.remove('render-pending')"></script>
-    <script nomodule>document.documentElement.classList.remove("render-pending");</script>
+    <link rel="stylesheet" href="scene.css?v=15">
+    <script src="scene.js?v=15" type="module" onerror="document.documentElement.classList.remove('render-pending', 'oracle-pending')"></script>
+    <script nomodule>document.documentElement.classList.remove("render-pending", "oracle-pending");</script>
   </head>
   <body>
     <main aria-label="pusto.sh">
@@ -147,11 +150,11 @@
             </g>
           </g>
         </svg>
-        <button class="circle" type="button" aria-label="Send a wave of light" disabled>
+        <button class="circle" type="button" aria-label="Send a wave of light and reveal Oracle" aria-controls="oracle-entry" disabled>
           <img src="assets/circle.svg" width="240" height="230" alt="" draggable="false" fetchpriority="high">
         </button>
+        <a class="oracle-entry" id="oracle-entry" href="https://oracle.pusto.sh/"><span class="oracle-ink">Oracle</span></a>
       </div>
     </main>
-    <a class="oracle-entry" href="https://oracle.pusto.sh/">Oracle</a>
   </body>
 </html>

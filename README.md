@@ -36,7 +36,8 @@ Use `?renderer=webgl2` or `?renderer=svg` to force a fallback. `main[data-render
 
 ## Oracle
 
-The homepage’s Oracle link opens the reading app at [oracle.pusto.sh](https://oracle.pusto.sh/).
+Press the ensō on the homepage to reveal the Oracle link with the first wave.
+The link opens the reading app at [oracle.pusto.sh](https://oracle.pusto.sh/).
 The `/oracle/` page redirects to the same address and includes a visible fallback
 link. It discards the incoming query string and fragment. The private Oracle
 service hosts the form, reading, history and API together.
