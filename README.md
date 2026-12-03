@@ -33,3 +33,10 @@ Use `?renderer=webgl2` or `?renderer=svg` to force a fallback. `main[data-render
 - Startup reveals the GPU canvas after its first frame. Initialization or graphics failures fall back from WebGPU to WebGL2 to SVG. Forced colors and JavaScript-disabled browsers use SVG directly.
 - Reduced motion freezes ambient animation, disables expanding waves and the startup fade, and stops rendering at rest. Hidden tabs pause rendering.
 - Check click/tap, hold/release, Enter/Space, reduced motion, renderer fallbacks, and mobile Safari browser controls after relevant changes.
+
+## Oracle
+
+The homepage’s Oracle link opens the reading app at [oracle.pusto.sh](https://oracle.pusto.sh/).
+The `/oracle/` page redirects to the same address and includes a visible fallback
+link. It discards the incoming query string and fragment. The private Oracle
+service hosts the form, reading, history and API together.
